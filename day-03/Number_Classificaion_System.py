@@ -1,5 +1,5 @@
 print("=" * 45)
-print("       Number Classification System")
+print("       NUMBER CLASSIFICATION SYSTEM")
 print("=" * 45)
 number = int(input("Enter a number: "))
 if number >0:
@@ -32,4 +32,6 @@ elif number >=100 and number <1000:
     print("Size: Three-digit")
 else:
     print("Size: More than three-digit")
+print("=" * 45)
+
 print("=" * 45)
