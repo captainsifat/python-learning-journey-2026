@@ -1,37 +1,49 @@
 print("=" * 45)
 print("       NUMBER CLASSIFICATION SYSTEM")
 print("=" * 45)
-number = int(input("Enter a number: "))
-if number >0:
-    print("Sign: Positive")
-elif number <0:
-    print("Sign: Negative")
-else:
-    print("Zero")
 
-if number %2 == 0:
-    print("Type: Even")
+number = int(input("Enter a number: "))
+print(f"\nNumber: {number}")
+
+if number > 0:
+    sign = "Positive"
+elif number < 0:
+    sign = "Negative"
 else:
-    print("Type: Odd")
+    sign = "Zero"
+print(f"Sign: {sign}")
+
+if number % 2 == 0:
+    number_type = "Even"
+else:
+    number_type = "Odd"
+print(f"Type: {number_type}")
 
 if number % 5 == 0:
     print("Divisible by 5: Yes")
 else:
     print("Divisible by 5: No")
 
-if number >0 and number <101:   
+if 1 <= number <= 100:
     print("Between 1 and 100: Yes")
 else:
     print("Between 1 and 100: No")
 
-if number >=0 and number <10:
-    print("Size: Single-digit")
-elif number >=10 and number <100:
-    print("Size: Double-digit")
-elif number >=100 and number <1000:
-    print("Size: Three-digit")
-else:
-    print("Size: More than three-digit")
-print("=" * 45)
+size_number = abs(number)
 
+if size_number < 10:
+    size = "Single-digit"
+elif size_number < 100:
+    size = "Double-digit"
+elif size_number < 1000:
+    size = "Three-digit"
+else:
+    size = "More than three-digit"
+print(f"Size: {size}")
+
+print("=" * 45)
+if number == 0:
+    print("0 is zero, an even number.")
+else:
+    print(f"{number} is a {sign.lower()} {number_type.lower()} number ({size.lower()}).")
 print("=" * 45)
