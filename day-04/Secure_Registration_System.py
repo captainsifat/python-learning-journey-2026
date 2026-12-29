@@ -1,6 +1,5 @@
-
 print("=" * 45)
-print("       Secure Registration System")
+print("       SECURE REGISTRATION SYSTEM")
 print("=" * 45)
 
 # Username validation
@@ -10,8 +9,8 @@ while True:
     if username == "":
         print("Error: Username is required")
 
-    elif not username.isalpha():
-        print("Error: Username must contain letters only")
+    elif len(username) < 4:
+        print("Error: Username must be at least 4 characters long")
 
     else:
         break
@@ -27,8 +26,8 @@ while True:
     elif not age.isdigit():
         print("Error: Age must be a number")
 
-    elif int(age) < 1 or int(age) > 120:
-        print("Error: Please enter a valid age (1-120)")
+    elif int(age) < 18 or int(age) > 100:
+        print("Error: Age must be between 18 and 100")
 
     else:
         break
@@ -37,18 +36,18 @@ while True:
 while True:
     email = input("Enter your email: ").strip()
     if email == "":
-       print("Error: Email is required")
-    elif "@" not in email:
-       print("Error: Please enter a valid email address")
-    elif "." not in email:
+        print("Error: Email is required")
+    elif "@" not in email or "." not in email:
         print("Error: Please enter a valid email address")
     else:
         break
 #Password validation
 while True:
-    password = input("Enter your password: ").strip()
+    password = input("Enter your password: ")
     if password == "":
         print("Error: Password is required")
+    elif " " in password:
+        print("Error: Password cannot contain spaces")
     elif len(password) < 8:
         print("Error: Password must be at least 8 characters long")
     elif not any(char.isdigit() for char in password):
@@ -61,7 +60,7 @@ while True:
         break
 #Confirm password validation
 while True:
-    confirm_password = input("Confirm your password: ").strip()
+    confirm_password = input("Confirm your password: ")
     if confirm_password == "":
         print("Error: Confirm Password is required")
     elif confirm_password != password:
@@ -76,5 +75,5 @@ print("=" * 45)
 print(f"Username : {username}")
 print(f"Age      : {age}")
 print(f"Email    : {email}")
-print(f"Password : {'*' * len(password)}")
 print("=" * 45)
+print(f"Welcome, {username}!")
